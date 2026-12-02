@@ -1,0 +1,14 @@
+{
+  "firstName": "Nguyễn Nhật",
+  "lastName": "Huy",
+  "email": "nhathuy.nguyen@example.com",
+  "gender": "Male",
+  "mobile": "2025550147",
+  "birthDate": { "day": 14, "month": "September", "year": 1998 },
+  "subjects": ["Maths"],
+  "hobbies": ["Sports", "Reading", "Music"],
+  "picture": "student.svg",
+  "address": "Số 24, đường Nguyễn Trãi",
+  "state": "NCR",
+  "city": "Delhi"
+}
