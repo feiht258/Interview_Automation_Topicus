@@ -31,6 +31,8 @@ npm ci
 npm run cy:verify
 ```
 
+Run `npm run verify` to check JavaScript with ESLint and Prettier (also required in CI). Use `npm run format` to apply formatting locally.
+
 | Run | Command |
 | --- | --- |
 | All cases | `npm test` |
@@ -41,13 +43,15 @@ npm run cy:verify
 
 ## Assessment timing
 
-Two-hour limit. Git committer times, to the minute (Vietnam, UTC+7):
+Assessment limit: two hours. Times below are shown to the minute (Vietnam, UTC+7).
 
-| Start commit | Final submission commit | Elapsed | Active work |
-| --- | --- | --- | --- |
-| 13:50, 02 Dec 2026 | 15:41, 02 Dec 2026 | 1 h 51 min | 1 h 41 min |
+| Milestone | Time on 02 Dec 2026 |
+| --- | --- |
+| First assessment commit | 13:50 |
+| Assessment README finalized | 15:41 |
+| Post-submission ESLint and Prettier checks verified locally | 15:55 |
 
-Active work excludes one 10-minute personal break. Elapsed time includes it.
+Including the tooling follow-up: 15:55 minus 13:50 is **2 h 05 min elapsed**. Excluding 20 minutes total for personal breaks gives **1 h 45 min active work**.
 
 ## CI and reports
 

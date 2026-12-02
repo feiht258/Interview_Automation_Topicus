@@ -10,21 +10,31 @@ export const practiceFormPage = {
 
   verifyInitialForm() {
     cy.contains(form.heading, "Student Registration Form").should("be.visible");
-    cy.get(form.root).should("be.visible").within(() => {
-      for (const field of [form.firstName, form.lastName, form.email, form.mobile, form.birthDate,
-        form.subjectInput, form.picture, form.address]) {
-        cy.get(field).should("be.visible");
-      }
-      for (const gender of ["Male", "Female", "Other"]) {
-        cy.contains(form.genderLabel, new RegExp(`^${gender}$`)).should("be.visible");
-      }
-      for (const hobby of ["Sports", "Reading", "Music"]) {
-        cy.contains(form.hobbyLabel, hobby).should("be.visible");
-      }
-      cy.get(form.state).should("be.visible").find(comboboxElements.input).should("be.enabled");
-      cy.get(form.city).should("be.visible").find(comboboxElements.input).should("be.disabled");
-      cy.get(form.submit).should("be.visible").and("be.enabled").and("have.text", "Submit");
-    });
+    cy.get(form.root)
+      .should("be.visible")
+      .within(() => {
+        for (const field of [
+          form.firstName,
+          form.lastName,
+          form.email,
+          form.mobile,
+          form.birthDate,
+          form.subjectInput,
+          form.picture,
+          form.address,
+        ]) {
+          cy.get(field).should("be.visible");
+        }
+        for (const gender of ["Male", "Female", "Other"]) {
+          cy.contains(form.genderLabel, new RegExp(`^${gender}$`)).should("be.visible");
+        }
+        for (const hobby of ["Sports", "Reading", "Music"]) {
+          cy.contains(form.hobbyLabel, hobby).should("be.visible");
+        }
+        cy.get(form.state).should("be.visible").find(comboboxElements.input).should("be.enabled");
+        cy.get(form.city).should("be.visible").find(comboboxElements.input).should("be.disabled");
+        cy.get(form.submit).should("be.visible").and("be.enabled").and("have.text", "Submit");
+      });
     return cy.get(form.confirmation).should("not.exist");
   },
 
@@ -71,37 +81,51 @@ export const practiceFormPage = {
       "State and City": `${student.state} ${student.city}`,
     };
 
-    return cy.get(form.confirmation).should("be.visible").within(() => {
-      for (const [label, expected] of Object.entries(expectedRows)) {
-        cy.contains(form.summaryLabel, new RegExp(`^${label}$`))
-          .next(form.summaryValue)
-          .should("have.text", expected);
-      }
-    });
+    return cy
+      .get(form.confirmation)
+      .should("be.visible")
+      .within(() => {
+        for (const [label, expected] of Object.entries(expectedRows)) {
+          cy.contains(form.summaryLabel, new RegExp(`^${label}$`))
+            .next(form.summaryValue)
+            .should("have.text", expected);
+        }
+      });
   },
 
   submitAndVerifyMobileIsRequired() {
     const redErrorIcon = /<svg\b[^>]*\bstroke=['"]#dc3545['"]/i;
     const errorBorderColors = ["rgb(220, 53, 69)", "rgb(234, 134, 143)"];
-    cy.get(form.mobile).should("be.visible").and("have.value", "").then(($mobile) => {
-      const neutralBorder = $mobile.css("border-top-color");
-      expect(decodeURIComponent($mobile.css("background-image")), "no red warning before Submit")
-        .not.to.match(redErrorIcon);
-      this.submit();
-      cy.get(form.mobile).should("be.visible").should(($field) => {
-        const border = $field.css("border-top-color");
-        expect(border, "Mobile border changed after Submit").not.to.equal(neutralBorder);
-        expect(border, "Mobile has a red error border").to.be.oneOf(errorBorderColors);
-        expect(decodeURIComponent($field.css("background-image")), "red warning icon on Mobile")
-          .to.match(redErrorIcon);
+    cy.get(form.mobile)
+      .should("be.visible")
+      .and("have.value", "")
+      .then(($mobile) => {
+        const neutralBorder = $mobile.css("border-top-color");
+        expect(
+          decodeURIComponent($mobile.css("background-image")),
+          "no red warning before Submit",
+        ).not.to.match(redErrorIcon);
+        this.submit();
+        cy.get(form.mobile)
+          .should("be.visible")
+          .should(($field) => {
+            const border = $field.css("border-top-color");
+            expect(border, "Mobile border changed after Submit").not.to.equal(neutralBorder);
+            expect(border, "Mobile has a red error border").to.be.oneOf(errorBorderColors);
+            expect(decodeURIComponent($field.css("background-image")), "red warning icon on Mobile").to.match(
+              redErrorIcon,
+            );
+          });
       });
-    });
 
-    return cy.get(form.root).find(form.invalidControls).should(($invalid) => {
-      expect($invalid, "invalid form controls").to.have.length(1);
-      expect($invalid[0].matches(form.mobile), "Mobile is the invalid field").to.equal(true);
-      expect($invalid[0].validity.valueMissing, "required mobile is empty").to.equal(true);
-    });
+    return cy
+      .get(form.root)
+      .find(form.invalidControls)
+      .should(($invalid) => {
+        expect($invalid, "invalid form controls").to.have.length(1);
+        expect($invalid[0].matches(form.mobile), "Mobile is the invalid field").to.equal(true);
+        expect($invalid[0].validity.valueMissing, "required mobile is empty").to.equal(true);
+      });
   },
 
   verifyRegistrationNotConfirmed() {

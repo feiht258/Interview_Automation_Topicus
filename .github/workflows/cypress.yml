@@ -32,6 +32,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Verify ESLint and Prettier
+        run: npm run verify
       - name: Verify the report generator
         run: node --test scripts/cypress-summary.test.js
       - run: npm run cy:verify

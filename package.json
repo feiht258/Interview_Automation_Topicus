@@ -4,6 +4,10 @@
   "private": true,
   "description": "Cypress end-to-end tests for the DemoQA Practice Form",
   "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "format:check": "prettier --check \"**/*.{js,cjs,mjs}\"",
+    "format": "prettier --write \"**/*.{js,cjs,mjs}\"",
+    "verify": "npm run lint && npm run format:check",
     "cy:open": "cypress open --e2e",
     "cy:verify": "cypress verify",
     "test": "cypress run --e2e --browser chrome --quiet",
@@ -11,10 +15,14 @@
     "test:regression": "npm test -- --expose grepTags=@regression"
   },
   "engines": {
-    "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
   },
   "devDependencies": {
     "@cypress/grep": "7.0.0",
-    "cypress": "16.5.0"
+    "@eslint/js": "10.0.1",
+    "cypress": "16.5.0",
+    "eslint": "10.16.0",
+    "globals": "16.5.0",
+    "prettier": "3.10.1"
   }
 }
