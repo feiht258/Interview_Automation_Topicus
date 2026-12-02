@@ -1,0 +1,20 @@
+{
+  "name": "interview-automation-topicus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress end-to-end tests for the DemoQA Practice Form",
+  "scripts": {
+    "cy:open": "cypress open --e2e",
+    "cy:verify": "cypress verify",
+    "test": "cypress run --e2e --browser chrome --quiet",
+    "test:smoke": "npm test -- --expose grepTags=@smoke",
+    "test:regression": "npm test -- --expose grepTags=@regression"
+  },
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "@cypress/grep": "7.0.0",
+    "cypress": "16.5.0"
+  }
+}
