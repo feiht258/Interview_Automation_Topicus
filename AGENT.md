@@ -1,4 +1,4 @@
-# Automation rules
+# Basic automation rules
 
 - Plan in [OpenSpec](openspec/plan.md). Use `superpowers:brainstorming` if the expected result is unclear.
 - Use Cypress, JavaScript and Mocha. Write in English; preserve Vietnamese fixture data.
