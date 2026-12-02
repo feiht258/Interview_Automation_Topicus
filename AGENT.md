@@ -5,5 +5,5 @@
 - Specs select data and call page methods. Pages own actions and assertions; components handle reusable controls. Keep selectors in `cypress/elements/`; prefer stable IDs.
 - Open the form in `beforeEach`. Use deterministic fixtures and retryable assertions, not fixed waits. Use standalone `testStep(label)` calls only to log milestones.
 - Tag every case `@regression`; tag only PF-00 and PF-01 `@smoke`.
-- Follow the [README](README.md) to run the changed spec, then the full suite. Verify JUnit results; retain first-failure evidence and report retries and skips separately.
+- After coding, run the changed spec, then run `npm test` yourself. Done requires three consecutive full-suite passes with no skips. Retries are not separate runs. Verify JUnit, preserve first failures and report retries. See [README](README.md).
 - Work on `develop`. Leave changes unstaged for review. Commit or push only when authorized.

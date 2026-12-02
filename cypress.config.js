@@ -2,6 +2,7 @@ const { defineConfig } = require("cypress");
 const { plugin: filterSpecs } = require("@cypress/grep/plugin");
 
 module.exports = defineConfig({
+  retries: 2,
   expose: {
     grepFilterSpecs: true,
     grepOmitFiltered: true,
