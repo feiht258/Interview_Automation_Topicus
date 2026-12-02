@@ -27,8 +27,8 @@ npm run cy:verify
 
 ## Results and CI
 
-Local: open the latest XML files in `reports/junit/` and find the case by its PF ID.
+Local: open `reports/summary.md` after a headless run to see each case and its result. JUnit XML is in `reports/junit/`.
 
-[GitHub Actions](.github/workflows/cypress.yml): PRs targeting `develop` or `master` run smoke; pushes to either run regression. For a manual run, choose the suite under **Actions → Cypress E2E → Run workflow**. Download JUnit XML and any failure screenshots from the run’s **Artifacts**.
+[GitHub Actions](.github/workflows/cypress.yml): pushes and PRs targeting `develop` run `@regression`. Under **Actions → Cypress E2E → Run workflow**, the defaults are `develop` and `regression`; choose `smoke` for a quick check. Open the run’s **Summary** for per-case results and **Artifacts** for the report, JUnit XML and any failure screenshots.
 
 Assessment window: two hours from the first `start:` commit; the last submitted commit marks the finish (Git committer timestamps, UTC+07:00).

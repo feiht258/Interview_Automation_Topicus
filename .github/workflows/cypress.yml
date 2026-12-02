@@ -2,16 +2,16 @@ name: Cypress E2E
 
 on:
   pull_request:
-    branches: [master, develop]
+    branches: [develop]
   push:
-    branches: [master, develop]
+    branches: [develop]
   workflow_dispatch:
     inputs:
       suite:
         description: Test suite
         type: choice
-        options: [smoke, regression]
-        default: smoke
+        options: [regression, smoke]
+        default: regression
         required: true
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      SUITE: ${{ inputs.suite || (github.event_name == 'pull_request' && 'smoke' || 'regression') }}
+      CI_TEST_SUITE: ${{ inputs.suite || 'regression' }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -32,15 +32,30 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Verify the report generator
+        run: node --test scripts/cypress-summary.test.js
       - run: npm run cy:verify
       - name: Run tagged tests in Chrome
-        run: npm run "test:${SUITE}"
+        run: npm run "test:${CI_TEST_SUITE}"
+      - name: Publish case results to the run summary
+        if: ${{ !cancelled() }}
+        run: |
+          if [[ ! -s reports/summary.md ]]; then
+            echo "No Cypress case report was produced. Check the first failed step." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+          if ! compgen -G 'reports/junit/*.xml' > /dev/null; then
+            echo "No JUnit XML was produced." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - name: Upload test results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: cypress-${{ env.SUITE }}-${{ github.run_attempt }}
+          name: cypress-${{ env.CI_TEST_SUITE }}-${{ github.run_attempt }}
           path: |
+            reports/summary.md
             reports/junit/*.xml
             cypress/screenshots/
           if-no-files-found: error

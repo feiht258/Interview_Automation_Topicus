@@ -1,5 +1,6 @@
 const { defineConfig } = require("cypress");
 const { plugin: filterSpecs } = require("@cypress/grep/plugin");
+const { writeSummary } = require("./scripts/cypress-summary");
 
 module.exports = defineConfig({
   retries: 2,
@@ -17,6 +18,7 @@ module.exports = defineConfig({
     supportFile: "cypress/support/e2e.js",
     setupNodeEvents(on, config) {
       filterSpecs(config);
+      on("after:run", results => writeSummary(results, config.projectRoot, process.env.CI_TEST_SUITE));
       on("task", {
         logStep(message) {
           console.log(message);
